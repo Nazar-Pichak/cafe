@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Domovská stránka{% endblock %}
+
+{% block content %}
+<h2>Vyber svůj stůl</h2>
+
+<div class="tables">
+    {% for table in tables %}
+        <a href="{% url 'table_detail' table.id %}" class="table-card">
+            Stůl {{ table.number }}
+        </a>
+    {% endfor %}
+</div>
+{% endblock %}

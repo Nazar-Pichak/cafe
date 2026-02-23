@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load qr_code %}
+{% block page_id %}staff{% endblock %}
+
+{% block title %}Dashboard zaměstnance{% endblock %}
+
+{% block content %}
+<div class="employee-dashboard">
+    <h2>Dashboard zaměstnance</h2>
+
+    <p>Vítejte, <strong>{{ user.username }}</strong>! Zde můžete spravovat objednávky.</p>
+
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button class="logout-btn" type="submit">Odhlásit se</button>
+    </form>
+</div>
+
+
+<div class="orders-list">
+    {% for table in tables %}
+        <div class="table-section">
+
+            <h2>Stůl {{ table.number }}</h2>
+            
+            <!-- QR Code -->
+            <div class="qr">
+                {% qr_from_text table.qr_url size="S" %}
+            </div>
+        </div>
+
+        <!-- Orders -->
+        {% if table.order_set.all %}
+            <ul class="orders">
+                {% for order in table.order_set.all %}
+                    <li class="order-status-{{ order.status }}">
+                        Napoj: <strong>{{ order.drink.name }}</strong>
+                        ({{ order.drink_type.type.name }}) | Zákazník: {{ order.customer_name }} | Status: {{ order.get_status_display }}
+
+                        <form method="post" style="display:inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="order_id" value="{{ order.id }}">
+
+                            {% if order.status == "new" %}
+                                <button name="action" value="accept">Přijmout</button>
+                                <button name="action" value="reject">Odmítnout</button>
+                            {% elif order.status == "accepted" %}
+                                <button name="action" value="complete">Dokončit</button>
+                            {% endif %}
+                        </form>
+                    </li>
+                {% endfor %}
+            </ul>
+            <hr>
+        {% else %}
+            <p>Žádné objednávky</p>
+        {% endif %}
+   
+    {% endfor %}
+</div>
+
+{% endblock %}

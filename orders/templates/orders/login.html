@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Přihlášení zaměstnance{% endblock %}
+
+{% block content %}
+<div class="table-detail">
+
+    <div class="order-form">
+        <h3>Přihlášení zaměstnance</h3>
+        <form method="post">
+            {% csrf_token %}
+            <p>
+                <input type="text" name="username" placeholder="Uživatelské jméno" required>
+            </p>
+            <p>
+                <input type="password" name="password" placeholder="Heslo" required>
+            </p>
+            <button type="submit">Přihlásit se</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Stůl {{ table.number }}{% endblock %}
+
+{% block content %}
+<div class="table-detail">
+    <h2>Stůl {{ table.number }}</h2>
+
+    <div class="order-form">
+    <h3>Objednávka</h3>
+    <form method="post">
+        {% csrf_token %}
+        <p>
+            <select id="id_drink" name="drink">
+                <option value="">Vyber nápoj</option>
+                {% for drink in drinks %}
+                    <option value="{{ drink.id }}">{{ drink.name }}</option>
+                {% endfor %}
+            </select>
+        </p>
+        <p>
+            <select id="id_drink_type" name="drink_type" disabled>
+                <option value="">Vyber typ</option>
+                {% for dt in drink_types %}
+                    <option data-drink="{{ dt.drink.id }}" value="{{ dt.id }}">{{ dt.type.name }}</option>
+                {% endfor %}
+            </select>
+        </p>
+        <p>
+            <input type="text" name="customer_name" placeholder="Jméno zákazníka" required />
+        </p>
+        <button type="submit">Odeslat objednávku</button>
+    </form>
+</div>
+
+    <div class="qr-code">
+        <h2>QR kód pro tento stůl</h2>
+        {% load qr_code %}
+        {% qr_from_text request.build_absolute_uri %}
+    </div>
+
+    <div class="orders-list">
+        <h2>Seznam objednávek</h2>
+        <ul>
+            {% for order in orders %}
+                <li class="order-status-{{ order.status }}">
+                    Napoj: {{ order.drink.name }} | Typ: {{ order.drink_type.type.name }}
+                    | Zákazník: {{ order.customer_name }} | Stav: {{ order.get_status_display }}
+                </li>
+            {% empty %}
+                <li>Žádné objednávky</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,261 @@
+:root {
+    height: 100vh;
+
+    --primary-color: #6b4226;
+    --secondary-color: #f5f5f5;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    color: var(--primary-color);
+    padding: 0.5rem 2rem 0.5rem 2rem;
+    text-align: center;
+}
+
+main {
+    padding: 0.5rem 2rem 0.5rem 2rem;
+}
+
+footer {
+    margin-top: auto;
+    background: #eee;
+    padding: 1rem;
+    text-align: center;
+}
+
+#logo {
+    height: 90px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1, h2, h3 {
+    color: var(--primary-color);
+}
+
+.tables {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.table-card {
+    background: var(--secondary-color);
+    padding: 1rem;
+    border-radius: 8px;
+    width: 200px;
+    height: 150px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+    background-image: url('/static/orders/images/table.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.table-card:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.table-detail {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+
+/* form container */
+.order-form {
+    background: #fdf6e3; 
+    padding: 2rem;
+    border-radius: 12px;
+    border: 2px solid var(--primary-color);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* form label */
+.order-form h3 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+/* select an input field */
+.order-form select,
+.order-form input[type="text"],
+.order-form input[type="password"] {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    transition: border 0.2s, box-shadow 0.2s;
+    width: -webkit-fill-available;
+}
+
+/* focus efect */
+.order-form select:focus,
+.order-form input[type="text"]:focus,
+.order-form input[type="password"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(107,66,38,0.5);
+}
+
+/* send button */
+.order-form button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.logout-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+/* hover efect for buttons */
+.order-form button:hover,
+.logout-btn:hover {
+    background-color: #5a361f;
+    transform: scale(1.03);
+}
+
+/* placeholder text style */
+.order-form input::placeholder {
+    color: #999;
+}
+
+/* responsive form */
+@media (max-width: 480px) {
+    .order-form {
+        padding: 1rem;
+        max-width: 90%;
+    }
+}
+
+
+.qr-code {
+    text-align: center;
+}
+
+.orders-list {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.orders-list ul {
+    list-style: none;
+    padding: 0;
+}
+
+.orders-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.orders-list li:last-child {
+    border-bottom: none;
+}
+
+.order-status-new {
+    color: #3b82f6; 
+}
+
+.order-status-accepted {
+    color: #16a34a; 
+}
+
+.order-status-rejected {
+    color: #ef4444; 
+}
+
+.order-status-completed {
+    color: #6b7280; 
+}
+
+.order-status-missed {
+    color: #f59e0b; 
+}
+
+.order-status-failed {
+    color: #b91c1c; 
+}
+
+
+.orders-list form button {
+    margin-left: 0.5rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+
+.orders-list form button[value="accept"] {
+    background-color: #4caf50; 
+    color: white;
+}
+.orders-list form button[value="accept"]:hover { background-color: #449d48; }
+
+.orders-list form button[value="reject"] {
+    background-color: #f44336; 
+    color: white;
+}
+.orders-list form button[value="reject"]:hover { background-color: #d7372b; }
+
+.orders-list form button[value="complete"] {
+    background-color: #2196f3; 
+    color: white;
+}
+.orders-list form button[value="complete"]:hover { background-color: #1976d2; }
+
+
+.employee-dashboard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--primary-color);
+}
+
+.table-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

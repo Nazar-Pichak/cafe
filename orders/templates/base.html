@@ -1,0 +1,22 @@
+{% load static %}
+
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{% block title %} Kavárna U Pole {% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'orders/css/style.css' %}" />
+    <script src="{% static 'orders/js/main.js' %}"></script>
+</head>
+<body data-page="{% block page_id %}{% endblock %}">
+    <header>
+        <a href="{% url 'home' %}"><img id="logo" src="{% static 'orders/images/logo.png' %}" alt="Logo kavárny" /></a>
+        <h1><i>Kavárna U Pole</i></h1>
+    </header>
+    
+    <main>{% block content %} {% endblock %}</main>
+    
+    <footer>&copy; 2026 Kavárna U Pole</footer>
+
+  </body>
+</html>
