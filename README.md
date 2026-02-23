@@ -1,6 +1,7 @@
 # Café „U Pole“ – Digitální objednávky
 
 Tento projekt je jednoduchý systém pro správu objednávek v kavárně „U Pole“ s funkcemi pro **administrátora**, **zákazníky** i **zaměstnance**.
+Byl vyvinut pro IT společnost v České Republice [SPECIAL1](https://www.special1.cz/) jako testovací úkol.
 
 
 ## 🔹 Funkce
